@@ -35,8 +35,8 @@ public class IllfangKoboldLordEntity extends Monster {
 
     public IllfangKoboldLordEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
-        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE)); // Bone Axe phase
-        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));    // Leather Buckler
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
+        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
         this.xpReward = 150;
     }
 
@@ -79,7 +79,6 @@ public class IllfangKoboldLordEntity extends Monster {
         float healthRatio = this.getHealth() / this.getMaxHealth();
         this.bossEvent.setProgress(healthRatio);
 
-        // Anime Phase 2: Switch from Bone Axe + Buckler to Nodachi katana below 30% HP
         if (!switchedToNodachi && healthRatio <= 0.30F) {
             switchedToNodachi = true;
             this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));

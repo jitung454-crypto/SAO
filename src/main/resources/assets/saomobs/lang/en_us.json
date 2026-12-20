@@ -2,5 +2,10 @@
   "entity.saomobs.frenzy_boar": "Frenzy Boar",
   "entity.saomobs.gleam_eyes": "The Gleam Eyes",
   "entity.saomobs.kobold_sentinel": "Ruin Kobold Sentinel",
-  "entity.saomobs.illfang_lord": "Illfang the Kobold Lord"
+  "entity.saomobs.illfang_lord": "Illfang the Kobold Lord",
+  "entity.saomobs.dungeon_beetle": "Dungeon Beetle",
+  "entity.saomobs.skull_reaper": "The Skull Reaper",
+  "entity.saomobs.direwolf": "Direwolf",
+  "entity.saomobs.red_elite_kobold": "Crimson Elite Kobold",
+  "entity.saomobs.nepenthes": "Nepenthes"
 }

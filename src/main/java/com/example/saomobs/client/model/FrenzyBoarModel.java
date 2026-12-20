@@ -50,7 +50,6 @@ public class FrenzyBoarModel extends EntityModel<FrenzyBoarEntity> {
                         .texOffs(0, 26).addBox(-5.0F, -5.0F, -7.0F, 10.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 12.0F, -8.0F));
 
-        // Curved tusks
         head.addOrReplaceChild("tusk_left",
                 CubeListBuilder.create().texOffs(10, 42).addBox(4.0F, -1.0F, -9.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.45F, 0.0F, 0.15F));
@@ -69,12 +68,25 @@ public class FrenzyBoarModel extends EntityModel<FrenzyBoarEntity> {
 
     @Override
     public void setupAnim(FrenzyBoarEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        float breathe = Mth.sin(ageInTicks * 0.12F) * 0.04F;
+        this.body.y = 14.0F + Mth.sin(ageInTicks * 0.12F) * 0.25F;
+        this.body.xRot = breathe + Mth.cos(limbSwing * 0.6662F) * 0.08F * limbSwingAmount;
+        this.body.zRot = Mth.sin(limbSwing * 0.6662F) * 0.05F * limbSwingAmount;
+
         this.head.yRot = netHeadYaw * ((float) Math.PI / 180F);
-        this.head.xRot = headPitch * ((float) Math.PI / 180F);
-        this.legFL.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
-        this.legFR.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.4F * limbSwingAmount;
-        this.legBL.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.4F * limbSwingAmount;
-        this.legBR.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
+        this.head.xRot = headPitch * ((float) Math.PI / 180F) + (limbSwingAmount * 0.28F);
+
+        if (this.attackTime > 0.0F) {
+            float swing = Mth.sin(this.attackTime * (float) Math.PI);
+            this.head.xRot -= swing * 0.9F;
+            this.body.y -= swing * 1.0F;
+        }
+
+        float legSpeed = 0.85F;
+        this.legFL.xRot = Mth.cos(limbSwing * legSpeed) * 1.4F * limbSwingAmount;
+        this.legFR.xRot = Mth.cos(limbSwing * legSpeed + (float) Math.PI) * 1.4F * limbSwingAmount;
+        this.legBL.xRot = Mth.cos(limbSwing * legSpeed + (float) Math.PI) * 1.4F * limbSwingAmount;
+        this.legBR.xRot = Mth.cos(limbSwing * legSpeed) * 1.4F * limbSwingAmount;
     }
 
     @Override

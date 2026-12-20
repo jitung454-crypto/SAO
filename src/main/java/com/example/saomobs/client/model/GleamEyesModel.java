@@ -44,7 +44,6 @@ public class GleamEyesModel extends EntityModel<GleamEyesEntity> {
                 CubeListBuilder.create().texOffs(24, 10).addBox(-6.0F, -12.0F, -6.0F, 12.0F, 12.0F, 12.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, -22.0F, 0.0F));
 
-        // Demon horns
         head.addOrReplaceChild("horn_left",
                 CubeListBuilder.create().texOffs(0, 0).addBox(5.0F, -18.0F, -2.0F, 3.0F, 10.0F, 3.0F),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.25F, 0.0F, 0.35F));
@@ -75,12 +74,31 @@ public class GleamEyesModel extends EntityModel<GleamEyesEntity> {
 
     @Override
     public void setupAnim(GleamEyesEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        float breathe = Mth.sin(ageInTicks * 0.08F);
+        this.body.y = -22.0F + breathe * 0.6F;
+        this.body.xRot = breathe * 0.03F;
+        this.head.y = -22.0F + breathe * 0.7F;
+
         this.head.yRot = netHeadYaw * ((float) Math.PI / 180F);
-        this.head.xRot = headPitch * ((float) Math.PI / 180F);
-        this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.6F * limbSwingAmount;
-        this.leftArm.xRot = Mth.cos(limbSwing * 0.6662F) * 1.6F * limbSwingAmount;
-        this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.2F * limbSwingAmount;
-        this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.2F * limbSwingAmount;
+        this.head.xRot = headPitch * ((float) Math.PI / 180F) + breathe * 0.03F;
+
+        this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.4F * limbSwingAmount + breathe * 0.06F;
+        this.leftArm.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount - breathe * 0.06F;
+        this.rightArm.zRot = 0.08F + Mth.cos(ageInTicks * 0.08F) * 0.04F;
+        this.leftArm.zRot = -0.08F - Mth.cos(ageInTicks * 0.08F) * 0.04F;
+
+        this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.1F * limbSwingAmount;
+        this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.1F * limbSwingAmount;
+
+        if (this.attackTime > 0.0F) {
+            float swing = Mth.sin(this.attackTime * (float) Math.PI);
+            this.body.yRot = swing * 0.35F;
+            this.rightArm.xRot = -1.9F + swing * 2.2F;
+            this.leftArm.xRot = -1.4F + swing * 1.6F;
+            this.head.xRot += swing * 0.25F;
+        } else {
+            this.body.yRot = 0.0F;
+        }
     }
 
     @Override
